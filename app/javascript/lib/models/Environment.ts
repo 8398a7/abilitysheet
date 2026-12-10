@@ -1,5 +1,4 @@
 import { Record } from 'immutable';
-import queryString from 'query-string';
 
 function implicitMobile() {
   const u = window.navigator.userAgent.toLowerCase();
@@ -44,30 +43,24 @@ export default class Environment extends Record(defaultValue) {
   }
 
   public considerQueryString() {
-    const query = queryString.parse(location.search);
-    if (!query.device) {
+    const devices = new URLSearchParams(location.search).getAll('device');
+    if (devices.length === 0 || (devices.length === 1 && !devices[0])) {
       return this;
     }
-    return this.set('explicitDesktop', query.device === 'pc');
+    return this.set(
+      'explicitDesktop',
+      devices.length === 1 && devices[0] === 'pc',
+    );
   }
 
   public toggleViewport() {
-    const url = location.origin + location.pathname;
-    const query = queryString.parse(location.search);
+    const url = new URL(location.href);
     if (this.explicitDesktop) {
-      delete query.device;
-      history.replaceState(
-        '',
-        '',
-        `${url}?${queryString.stringify({ ...query })}`,
-      );
+      url.searchParams.delete('device');
     } else {
-      history.replaceState(
-        '',
-        '',
-        `${url}?${queryString.stringify({ ...query, device: 'pc' })}`,
-      );
+      url.searchParams.set('device', 'pc');
     }
+    history.replaceState('', '', url.origin + url.pathname + url.search);
     return this.set('explicitDesktop', !this.explicitDesktop);
   }
 }

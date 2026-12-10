@@ -39,7 +39,7 @@ gem 'ts_routes'
 gem 'turbolinks'
 # }}}
 # v,w,x,y,z {{{
-gem 'webpacker'
+gem 'shakapacker', '10.3.2'
 # }}}
 
 group :development do
