@@ -10,7 +10,4 @@ end
 
 Sidekiq.default_job_options = { retry: 0 }
 
-schedule_file = 'config/schedule.yml'
-if File.exist?(schedule_file) && Sidekiq.server?
-  Sidekiq::Cron::Job.load_from_hash YAML.load_file(schedule_file)
-end
+Sidekiq::Cron::Job.destroy('sync_sheets') if Sidekiq.server?

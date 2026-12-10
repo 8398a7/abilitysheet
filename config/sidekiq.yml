@@ -4,6 +4,5 @@
 :queues:
   - register
   - sheet
-  - ist
   - active_storage
   - system

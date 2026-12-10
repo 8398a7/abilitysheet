@@ -15,7 +15,6 @@ Rails.application.routes.draw do
   resources :helps, only: [] do
     collection do
       get :support
-      get :ist
       get :oauth
     end
   end
@@ -66,7 +65,6 @@ Rails.application.routes.draw do
   resources :logs, only: %i(edit update destroy) do
     get :list, on: :member
     get :sheet, on: :member
-    post :ist, on: :member
   end
   get '/logs/:id/:date' => 'logs#show', as: :logs
 
