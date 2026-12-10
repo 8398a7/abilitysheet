@@ -136,7 +136,6 @@ GEM
     cronex (0.15.0)
       tzinfo
       unicode (>= 0.4.4.5)
-    csv (3.3.6)
     date (3.6.0)
     devise (5.0.4)
       bcrypt (~> 3.0)
@@ -226,7 +225,6 @@ GEM
     msgpack (1.8.7)
     multi_xml (0.9.1)
       bigdecimal (>= 3.1, < 5)
-    nested_form (0.3.2)
     net-http (0.10.0)
       net-protocol (>= 0.3.0)
       uri (>= 0.11.1)
@@ -329,13 +327,6 @@ GEM
     rails-html-sanitizer (1.7.2)
       loofah (~> 2.25, >= 2.25.3)
       nokogiri (>= 1.15.7, != 1.16.7, != 1.16.6, != 1.16.5, != 1.16.4, != 1.16.3, != 1.16.2, != 1.16.1, != 1.16.0.rc1, != 1.16.0)
-    rails_admin (3.3.1)
-      activemodel-serializers-xml (>= 1.0)
-      csv
-      kaminari (>= 0.14, < 2.0)
-      nested_form (~> 0.3)
-      rails (>= 6.0, < 9)
-      turbo-rails (>= 1.0, < 3)
     railties (8.1.4.1)
       actionpack (= 8.1.4.1)
       activesupport (= 8.1.4.1)
@@ -370,6 +361,8 @@ GEM
       railties (>= 3.2)
       tilt
     redis (4.8.1)
+    redis-client (0.31.0)
+      connection_pool
     regexp_parser (2.8.2)
     reline (0.7.0)
       io-console (~> 0.5)
@@ -443,10 +436,12 @@ GEM
     sentry-sidekiq (5.28.1)
       sentry-ruby (~> 5.28.1)
       sidekiq (>= 3.0)
-    sidekiq (6.5.12)
-      connection_pool (>= 2.2.5, < 3)
-      rack (~> 2.0)
-      redis (>= 4.5.0, < 5)
+    sidekiq (7.3.10)
+      base64
+      connection_pool (>= 2.3.0, < 3)
+      logger
+      rack (>= 2.2.4, < 3.3)
+      redis-client (>= 0.23.0, < 1)
     sidekiq-cron (2.4.0)
       cronex (>= 0.13.0)
       fugit (~> 1.8, >= 1.11.1)
@@ -491,9 +486,6 @@ GEM
     ts_routes (1.0.3)
       railties (>= 4.0)
     tsort (0.2.0)
-    turbo-rails (2.0.23)
-      actionpack (>= 7.1.0)
-      railties (>= 7.1.0)
     turbolinks (5.2.1)
       turbolinks-source (~> 5.2)
     turbolinks-source (5.2.0)
@@ -559,9 +551,9 @@ DEPENDENCIES
   rails (~> 8.1.4, >= 8.1.4.1)
   rails-controller-testing
   rails-erd
-  rails_admin
   ransack (~> 4.3)
   react-rails
+  redis (~> 4.8)
   rolify
   rspec-its
   rspec-rails (~> 8.0)
@@ -573,7 +565,7 @@ DEPENDENCIES
   sentry-rails (~> 5.28)
   sentry-ruby (~> 5.28)
   sentry-sidekiq (~> 5.28)
-  sidekiq (~> 6.5, >= 6.5.10)
+  sidekiq (~> 7.3, >= 7.3.3)
   sidekiq-cron (~> 2.4)
   sidekiq-history
   sidekiq-prometheus-exporter
