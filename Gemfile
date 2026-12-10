@@ -18,6 +18,7 @@ gem 'nokogiri'
 gem 'oauth2', '~> 2.0', '>= 2.0.22'
 gem 'omniauth-google-oauth2'
 gem 'omniauth-rails_csrf_protection'
+gem 'ostruct', require: false
 gem 'pg'
 gem 'puma', '~> 7.2', '>= 7.2.1'
 gem 'rack-cors', require: 'rack/cors'
