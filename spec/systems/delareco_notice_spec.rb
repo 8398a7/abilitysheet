@@ -6,7 +6,7 @@ feature 'デラレコへの移行案内', type: :system, js: true do
   given(:one_day_ms) { 24 * 60 * 60 * 1000 }
 
   scenario '未ログインの場合は表示しない' do
-    [root_path, ist_helps_path].each do |path|
+    [root_path, oauth_helps_path].each do |path|
       visit path
       expect(page).to have_no_css('#delareco-notice')
     end
@@ -15,7 +15,7 @@ feature 'デラレコへの移行案内', type: :system, js: true do
   scenario 'ログイン中はトップページとヘルプに継続サポートと早めの移行の案内を表示する' do
     login(user)
 
-    [root_path, ist_helps_path].each do |path|
+    [root_path, oauth_helps_path].each do |path|
       visit path
 
       within "#delareco-notice[open][data-user-id='#{user.id}']" do

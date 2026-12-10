@@ -5,10 +5,6 @@ h2.subtitle.is-3 = icon 'sync', '更新履歴'
     li = icon 'chart-bar', 'コンテンツ'
     ul
       li = link_to 'クリア推移', sheet_log_path
-    - if user_signed_in? && current_user.iidxid == params[:id] && notice != '同期処理を承りました。逐次反映を行います。 '
-      li = icon 'sync', '同期'
-      ul
-        li = link_to 'ISTとの同期', ist_log_path, data: { disable_with: '同期中', confirm: 'ISTに登録していないと同期できません。同期しますか?' }, method: :post, remote: true
 
 hr
 section.accordions

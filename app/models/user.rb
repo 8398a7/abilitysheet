@@ -55,7 +55,6 @@ class User < ApplicationRecord
   include User::FollowMethods
   include User::List
   include User::Static
-  include User::Ist
 
   has_many :scores, dependent: :delete_all
   has_many :logs, dependent: :delete_all

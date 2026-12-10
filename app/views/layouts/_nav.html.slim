@@ -33,7 +33,6 @@ nav.navbar.is-light aria-label='navigation' role='navigation'
       .navbar-item.has-dropdown.is-hoverable
         a.navbar-link = icon 'question', 'ヘルプ'
         .navbar-dropdown
-          = link_to 'ISTとの同期', ist_helps_path, class: 'navbar-item'
           = link_to 'OAuth連携', oauth_helps_path, class: 'navbar-item'
       - if user_signed_in? && current_user.admin?
         .navbar-item.has-dropdown.is-hoverable.admin-parent

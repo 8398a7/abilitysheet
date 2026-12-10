@@ -66,8 +66,6 @@ group :test do
   gem 'selenium-webdriver'
   gem 'simplecov'
   gem 'spring-commands-rspec'
-  gem 'vcr'
-  gem 'webmock'
 end
 
 group :development, :test do
