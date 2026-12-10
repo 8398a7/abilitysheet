@@ -71,7 +71,7 @@
     "webpack-dev-server": "^3.11.0"
   },
   "resolutions": {
-    "tar": "^7.5.22",
+    "tar": "^8.0.0",
     "serialize-javascript": "^7.1.2"
   }
 }
