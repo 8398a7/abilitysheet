@@ -3,6 +3,7 @@
 require 'simplecov'
 SimpleCov.start
 require 'openssl'
+require 'uri'
 require 'capybara/rspec'
 require 'sidekiq/testing'
 require 'rspec/retry'

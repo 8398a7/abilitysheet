@@ -53,7 +53,8 @@ group :development do
 end
 
 group :test do
-  gem 'capybara'
+  # Use the released gem again once it includes the Chrome 158 session reset fix.
+  gem 'capybara', github: 'teamcapybara/capybara', ref: '2171fc39b83c8711bd7d9db84785e729f4c5f466'
   gem 'factory_bot_rails'
   gem 'json_expressions'
   gem 'rails-controller-testing'
