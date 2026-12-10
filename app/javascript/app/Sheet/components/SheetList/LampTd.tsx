@@ -27,15 +27,8 @@ const LampTd: React.SFC<IProps> = (props) => {
   const filterName = useSelector(
     (state: RootState) => state.$$sheet.filterName,
   );
-  const {
-    width,
-    height,
-    sheet,
-    score,
-    owner,
-    updateLamp,
-    handleSheetClick,
-  } = props;
+  const { width, height, sheet, score, owner, updateLamp, handleSheetClick } =
+    props;
   const { color } = $$env;
   let backgroundColor = color[color.length - 1];
   if (score?.state !== undefined) {
