@@ -267,7 +267,7 @@ GEM
     parallel (1.22.1)
     parser (3.1.2.1)
       ast (~> 2.4.1)
-    pg (1.4.3)
+    pg (1.7.0)
     pp (0.6.4)
       prettyprint
     prettyprint (0.2.1)
@@ -350,7 +350,7 @@ GEM
       prism (>= 1.6.0)
       rbs (>= 4.0.0)
       tsort
-    react-rails (2.6.2)
+    react-rails (2.7.1)
       babel-transpiler (>= 0.7.0)
       connection_pool
       execjs
@@ -417,7 +417,7 @@ GEM
       sprockets-rails
       tilt
     securerandom (0.4.1)
-    selenium-webdriver (4.51.0)
+    selenium-webdriver (4.54.0)
       base64 (~> 0.2)
       logger (~> 1.4)
       rubyzip (>= 1.2.2, < 4.0)
@@ -445,7 +445,7 @@ GEM
       sidekiq (>= 6.5.0)
     sidekiq-history (1.0.1)
       sidekiq (>= 6.5.0)
-    sidekiq-prometheus-exporter (0.4.0)
+    sidekiq-prometheus-exporter (0.5.0)
       rack (>= 1.6.0)
       sidekiq (>= 4.1.0)
     simplecov (0.22.0)

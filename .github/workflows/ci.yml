@@ -14,7 +14,7 @@ jobs:
 
     services:
       postgres:
-        image: postgres:17.0-alpine
+        image: postgres:17.11-alpine
         env:
           POSTGRES_USER: postgres
           POSTGRES_PASSWORD: postgres
@@ -26,8 +26,8 @@ jobs:
           - 6379:6379
 
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: '22.24.0'
           cache: yarn
@@ -53,7 +53,7 @@ jobs:
       - name: Run Rspec
         run: bundle exec rspec
       - name: Archive artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           path: ./tmp/test-results
   build:
@@ -65,20 +65,22 @@ jobs:
       contents: read
       packages: write
     steps:
-      - uses: actions/checkout@v1
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
       - name: Get short SHA
         id: vars
         run: echo "SHA_TAG=$(git describe --tags --abbrev=10)" >> $GITHUB_ENV
       - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v3
+        uses: docker/setup-buildx-action@v4
       - name: login ghcr.io
-        uses: docker/login-action@v3
+        uses: docker/login-action@v4
         with:
           registry: ghcr.io
           username: 8398a7
           password: ${{ secrets.REGISTRY_TOKEN }}
       - name: build image
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: .
           push: true
