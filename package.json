@@ -89,7 +89,7 @@
     "webpack-cli": "^7.0.0"
   },
   "devDependencies": {
-    "prettier": "2.8.8",
+    "prettier": "3.10.2",
     "webpack-dev-server": "^6.2.1"
   },
   "resolutions": {
