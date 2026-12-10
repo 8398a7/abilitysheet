@@ -21,7 +21,7 @@ jobs:
         ports:
           - 5432:5432
       redis:
-        image: redis:7.4.1-alpine
+        image: redis:7.4.12-alpine
         ports:
           - 6379:6379
 
