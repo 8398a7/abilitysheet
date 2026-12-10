@@ -8,7 +8,6 @@ describe Users::RegistrationsController, type: :request do
 
     before do
       expect(Slack::UserDispatcher).not_to receive(:new_register_notify)
-      expect(IstSyncJob).not_to receive(:perform_later)
     end
 
     it '有効な登録情報を直接送信しても作成せず、デラレコを案内する' do

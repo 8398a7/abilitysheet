@@ -13,19 +13,6 @@ const Welcome: React.SFC = () => {
   return (
     <>
       <TopPanel {...{ user, mobile }} />
-      <div>
-        SP ☆12以外を管理したい人向け:{' '}
-        <a
-          href="https://score.iidx.app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          IIDX Score Table
-        </a>
-        <br />
-        SP/DP両対応のスコア/ランプ管理アプリです。
-      </div>
-
       <TwitterContents />
       <br />
       <article className="message is-info">

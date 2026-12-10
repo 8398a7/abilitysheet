@@ -1,10 +1,8 @@
 # frozen_string_literal: true
 
-require 'ist_client'
-
 class LogsController < ApplicationController
   before_action :load_user, only: %i[sheet list show]
-  before_action :authenticate_user!, only: %i[edit update ist destroy]
+  before_action :authenticate_user!, only: %i[edit update destroy]
 
   def edit
     @log = current_user.logs.find(params[:id])
@@ -28,18 +26,6 @@ class LogsController < ApplicationController
     logs = @user.logs.order(created_date: :desc).select(:created_date).distinct
     @logs = logs.page(params[:page]).per(per_num)
     @total_pages = (logs.count / per_num.to_f).ceil
-  end
-
-  def ist
-    current_user.check_ist_user
-
-    IstSyncJob.perform_later(current_user)
-    flash[:notice] = %(同期処理を承りました。逐次反映を行います。)
-    flash[:danger] = %(反映されていない場合はISTに該当IIDXIDが存在しないと思われます。(登録しているけど一度もIST側でスコアを送っていないなど))
-    render :reload
-  rescue IstClient::NotFoundUser
-    flash[:danger] = %(IST側でユーザが見つけられませんでした。現在のバージョンでスコアを送信しているか確認してください。)
-    render :reload
   end
 
   def show
