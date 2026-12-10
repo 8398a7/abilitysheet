@@ -1,4 +1,3 @@
-import queryString from 'query-string';
 import React, { SFC, useCallback, useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
@@ -13,29 +12,22 @@ const VersionCheckbox: SFC = () => {
   const [reverse, setReverse] = useState(false);
 
   const handleChangeReverse = useCallback(() => {
-    const query = queryString.parse(location.search);
-    const url = location.origin + location.pathname;
-    if (reverse === false && query.reverse_sheet === undefined) {
-      history.replaceState(
-        '',
-        '',
-        `${url}?${queryString.stringify({ ...query, reverse_sheet: true })}`,
-      );
-    } else if (reverse === true && query.reverse_sheet) {
-      delete query.reverse_sheet;
-      history.replaceState(
-        '',
-        '',
-        `${url}?${queryString.stringify({ ...query })}`,
-      );
+    const url = new URL(location.href);
+    const values = url.searchParams.getAll('reverse_sheet');
+    if (!reverse && values.length === 0) {
+      url.searchParams.set('reverse_sheet', 'true');
+      history.replaceState('', '', url.origin + url.pathname + url.search);
+    } else if (reverse && (values.length > 1 || values[0])) {
+      url.searchParams.delete('reverse_sheet');
+      history.replaceState('', '', url.origin + url.pathname + url.search);
     }
     setReverse(!reverse);
     dispatch(actions.reverseAbilities());
   }, [reverse]);
 
   useEffect(() => {
-    const query = queryString.parse(location.search);
-    if (query.reverse_sheet === 'true') {
+    const values = new URLSearchParams(location.search).getAll('reverse_sheet');
+    if (values.length === 1 && values[0] === 'true') {
       handleChangeReverse();
     }
   }, []);

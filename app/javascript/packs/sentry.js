@@ -1,8 +1,7 @@
 import { init } from '@sentry/browser';
 
-const dsn = '<%= ENV['SENTRY_JS_DSN'] %>';
 init({
-  dsn,
+  dsn: process.env.SENTRY_JS_DSN,
   environment: process.env.NODE_ENV,
   release: process.env.RELEASE,
 });

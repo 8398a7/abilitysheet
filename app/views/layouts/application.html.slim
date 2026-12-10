@@ -12,9 +12,9 @@ html
     script async=true src='https://kit.fontawesome.com/0867f4a0c8.js' crossorigin='anonymous'
     - if Rails.env.production?
       script src='https://cdnjs.cloudflare.com/polyfill/v3/polyfill.js'
-    = javascript_pack_tag 'sentry'
+    = javascript_include_tag asset_pack_path('sentry.js')
     = javascript_include_tag 'application', 'data-turbolinks-track': 'reload'
-    = javascript_pack_tag 'react'
+    = javascript_pack_tag 'react', defer: false
     = csrf_meta_tags
     - if Rails.env.production?
       script async=true src='https://www.googletagmanager.com/gtag/js?id=UA-56797171-1'
