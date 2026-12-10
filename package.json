@@ -42,7 +42,7 @@
     "core-js": "^3.6.5",
     "datatables": "^1.10.18",
     "datatables-bulma": "^1.0.1",
-    "highcharts": "^9.3.3",
+    "highcharts": "^11.0.0",
     "immutable": "^4.3.9",
     "jquery": "^3.5.1",
     "jquery-ui": "^1.14.2",
