@@ -20,7 +20,7 @@ gem 'omniauth-google-oauth2'
 gem 'omniauth-rails_csrf_protection'
 gem 'ostruct', require: false
 gem 'pg'
-gem 'puma', '~> 7.2', '>= 7.2.1'
+gem 'puma', '~> 8.0', '>= 8.1.4'
 gem 'rack-cors', require: 'rack/cors'
 gem 'rails', '~> 8.1.4', '>= 8.1.4.1'
 gem 'ransack', '~> 4.3'
