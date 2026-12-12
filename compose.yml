@@ -1,6 +1,6 @@
 services:
   db:
-    image: postgres:17.11
+    image: postgres:19.0
     ports:
       - 15432:5432
     environment:
