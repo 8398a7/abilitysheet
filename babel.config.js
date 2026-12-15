@@ -26,14 +26,11 @@ module.exports = function (api) {
           },
           modules: 'commonjs',
         },
-        '@babel/preset-react',
       ],
       (isProductionEnv || isDevelopmentEnv) && [
         '@babel/preset-env',
         {
           forceAllTransforms: true,
-          useBuiltIns: 'entry',
-          corejs: 3,
           modules: false,
           exclude: ['transform-typeof-symbol'],
         },
@@ -42,28 +39,26 @@ module.exports = function (api) {
         '@babel/preset-react',
         {
           development: isDevelopmentEnv || isTestEnv,
-          useBuiltIns: true,
+          runtime: 'classic',
         },
       ],
-      ['@babel/preset-typescript', { allExtensions: true, isTSX: true }],
+      ['@babel/preset-typescript', { onlyRemoveTypeImports: false }],
     ].filter(Boolean),
     plugins: [
       'babel-plugin-macros',
-      '@babel/plugin-syntax-dynamic-import',
+      !isTestEnv && [
+        'babel-plugin-polyfill-corejs3',
+        {
+          method: 'entry-global',
+          version: require('core-js/package.json').version,
+        },
+      ],
       isTestEnv && 'babel-plugin-dynamic-import-node',
       '@babel/plugin-transform-destructuring',
       [
         '@babel/plugin-transform-object-rest-spread',
         {
           useBuiltIns: true,
-        },
-      ],
-      [
-        '@babel/plugin-transform-runtime',
-        {
-          helpers: false,
-          regenerator: true,
-          corejs: false,
         },
       ],
       [
