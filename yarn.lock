@@ -2183,6 +2183,13 @@ action-reducer@^0.5.0:
   resolved "https://registry.yarnpkg.com/action-reducer/-/action-reducer-0.5.0.tgz#c3f57f8644ac048205a3e632e01b10c170a5cee2"
   integrity sha512-cWif0bRNYoy/grYyNIH/y0tSS+mIboN016sVN3DjIEzo0/8sZzf14vh3HLcgTw4wpyXytacfHeFkR3v7kRLkFg==
 
+agent-base@6:
+  version "6.0.2"
+  resolved "https://registry.yarnpkg.com/agent-base/-/agent-base-6.0.2.tgz#49fff58577cfee3f37176feab4c22e00f86d7f77"
+  integrity sha512-RZNwNclF7+MS/8bDg70amg32dyeZGZxiDuQmZxKLAlQjr3jGyLx+4Kkk58UO7D2QdgFIQCovuSuZESne6RG6XQ==
+  dependencies:
+    debug "4"
+
 ajv-formats@^3.0.1:
   version "3.0.1"
   resolved "https://registry.yarnpkg.com/ajv-formats/-/ajv-formats-3.0.1.tgz#3d5dc762bca17679c3c2ea7e90ad6b7532309578"
@@ -2249,13 +2256,14 @@ autoprefixer@^10.6.2:
     picocolors "^1.1.1"
     postcss-value-parser "^4.2.0"
 
-axios@^0.36.0:
-  version "0.36.0"
-  resolved "https://registry.npmjs.org/axios/-/axios-0.36.0.tgz#32b9a2eaf15e08d402600744fd24dc428c6d7a86"
-  integrity sha512-CdC6KUc3hxtwTq2iYkZk8EDMXDbT6d5x99FlDajEmh32qHH877fBmRNjGzSs7wKMaIRCOhjYypV1HfRNFP319A==
+axios@^1.0.0:
+  version "1.22.0"
+  resolved "https://registry.yarnpkg.com/axios/-/axios-1.22.0.tgz#eeeb6dac0acfb33ad66680b68ab443f7a9b47f47"
+  integrity sha512-lVasoE0YvI6ep7jo1dAsukB7lV6VO7uqQZv03ylIc4g7Y2Vamnl0Fim+EBPgp24gUPgqbDXRAMvynAW4KK119g==
   dependencies:
     follow-redirects "^1.16.2"
     form-data "^4.0.6"
+    https-proxy-agent "^5.0.1"
 
 babel-helper-builder-react-jsx@^6.24.1:
   version "6.26.0"
@@ -2761,7 +2769,7 @@ debug@2.6.9:
   dependencies:
     ms "2.0.0"
 
-debug@^4.4.0, debug@^4.4.3:
+debug@4, debug@^4.4.0, debug@^4.4.3:
   version "4.4.3"
   resolved "https://registry.yarnpkg.com/debug/-/debug-4.4.3.tgz#c6ae432d9bd9662582fce08709b038c58e9e3d6a"
   integrity sha512-RGwwWnwQvkVfavKVt22FGLw+xYSdzARwm0ru6DhTVA3umU5hZc28V3kO4stgYryrTlLpuvgI9GiijltAjNbcqA==
@@ -3213,6 +3221,14 @@ http-proxy-middleware@^4.2.2:
     is-glob "^4.0.3"
     is-plain-obj "^4.1.0"
     micromatch "^4.0.8"
+
+https-proxy-agent@^5.0.1:
+  version "5.0.1"
+  resolved "https://registry.yarnpkg.com/https-proxy-agent/-/https-proxy-agent-5.0.1.tgz#c59ef224a04fe8b754f3db0063a25ea30d0005d6"
+  integrity sha512-dFcAjpTQFgoLMzC2VwU+C/CbS7uRL0lWmxDITmqm7C+7F0Odmj6s9l6alZc6AELXhrnggM2CeWSXHGOdX2YtwA==
+  dependencies:
+    agent-base "6"
+    debug "4"
 
 httpxy@^0.5.6:
   version "0.5.6"
