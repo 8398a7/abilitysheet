@@ -1,4 +1,4 @@
-import * as Sentry from '@sentry/browser';
+import { addBreadcrumb, getCurrentScope } from '@sentry/browser';
 import {
   applyMiddleware,
   compose,
@@ -46,7 +46,12 @@ export default function storeCreator<S>(
     compose(
       applyMiddleware(
         sagaMiddleware,
-        createSentryMiddleware(Sentry, {}),
+        createSentryMiddleware({
+          addBreadcrumb,
+          configureScope: (
+            callback: (scope: ReturnType<typeof getCurrentScope>) => void,
+          ) => callback(getCurrentScope()),
+        }),
         ...middlewares,
       ),
       devtools,
