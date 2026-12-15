@@ -25,7 +25,7 @@ class UserDecorator < Draper::Decorator
 
   def dan_color
     return '#afeeee' if object.grade >= 3 && object.grade <= 10
-    return '#ff6347' if object.grade == 1 || object.grade == 2
+    return '#ff6347' if [1, 2].include?(object.grade)
     return '#ffd900' if object.grade.zero?
 
     '#98fb98'
