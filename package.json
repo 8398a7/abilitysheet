@@ -55,6 +55,7 @@
     "highcharts": "^13.0.0",
     "immutable": "^5.0.0",
     "jquery": "^4.0.0",
+    "jquery-migrate": "^4.0.2",
     "jquery-ui": "^1.14.2",
     "mini-css-extract-plugin": "^2.9.4",
     "nprogress": "^0.2.0",

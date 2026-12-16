@@ -1,5 +1,6 @@
 //= require rails-ujs
 //= require jquery
+//= require jquery-migrate/dist/jquery-migrate.min
 //= require activestorage
 //= require jquery-ui/ui/widgets/datepicker
 //= require jquery-ui/ui/i18n/datepicker-ja
