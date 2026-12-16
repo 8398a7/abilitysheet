@@ -11,7 +11,7 @@ class Api::V1::LogsController < Api::V1::BaseController
   end
 
   def cal_heatmap
-    logs = @user.logs.where(created_date: params[:start]..params[:stop]).map { |c| c.created_date.to_time.to_i }
+    logs = @user.logs.where(created_date: params[:start]..params[:stop]).map { |c| c.created_date.in_time_zone.to_i }
     render json: logs.each_with_object(Hash.new(0)) { |tm, h| h[tm] += 1 }
   end
 
