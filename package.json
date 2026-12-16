@@ -42,7 +42,7 @@
     "babel-plugin-polyfill-corejs3": "^1.0.0",
     "babel-plugin-transform-react-remove-prop-types": "^0.4.24",
     "babel-preset-react": "^6.24.1",
-    "bulma": "^0.9.0",
+    "bulma": "^1.0.0",
     "bulma-extensions": "^6.2.7",
     "cal-heatmap": "^3.6.2",
     "compression-webpack-plugin": "^12.0.0",
