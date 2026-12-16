@@ -1,85 +1,86 @@
-import { EventApi, View } from '@fullcalendar/core';
-import dayGridPlugin from '@fullcalendar/daygrid';
-import FullCalendar from '@fullcalendar/react';
-import React, { FC, useCallback, useState } from 'react';
+import FullCalendar, {
+  DatesSetInfo,
+  EventDisplayInfo,
+  EventInput,
+  MountInfo,
+} from '@fullcalendar/react';
+import dayGridPlugin from '@fullcalendar/react/daygrid';
+import jaLocale from '@fullcalendar/react/locales/ja';
+import classicThemePlugin from '@fullcalendar/react/themes/classic';
+import React, { FC, useEffect, useRef, useState } from 'react';
 import Tooltip from 'tooltip.js';
 
-import MyClient, { ILog } from '../../../lib/MyClient';
+import MyClient from '../../../lib/MyClient';
 import { logsPath } from '../../../lib/routes';
 
-interface IEvent {
-  title: string;
-  start: string;
-  allDay: boolean;
-  url: string;
-  description: string;
-}
-
-let viewDate: string[] = [];
 const LogCalendar: FC<{ iidxid: string }> = ({ iidxid }) => {
-  const [client] = useState(new MyClient());
-  const [events, setEvents] = useState<IEvent[]>([]);
+  const [client] = useState(() => new MyClient());
+  const [month, setMonth] = useState('');
+  const [events, setEvents] = useState<EventInput[]>([]);
+  const tooltips = useRef(new WeakMap<HTMLElement, { dispose: () => void }>());
 
-  const changeEvents = useCallback(
-    (logs: ILog[]) => {
-      const obj: { [s: string]: ILog[] } = {};
-      logs.forEach((log) => {
-        if (obj[log.created_date] === undefined) {
-          obj[log.created_date] = [];
+  useEffect(() => {
+    if (!month) return;
+
+    let active = true;
+    const [year, monthNumber] = month.split('-').map(Number);
+    client
+      .getLogs(iidxid, year, monthNumber)
+      .then(({ logs }) => {
+        if (!active) return;
+
+        const titlesByDate = new Map<string, string[]>();
+        for (const log of logs) {
+          const titles = titlesByDate.get(log.created_date) ?? [];
+          titles.push(log.title);
+          titlesByDate.set(log.created_date, titles);
         }
-        obj[log.created_date].push(log);
+        setEvents(
+          Array.from(titlesByDate, ([date, titles]) => ({
+            title: `${titles.length}個の更新`,
+            start: date,
+            allDay: true,
+            url: logsPath(iidxid, date),
+            extendedProps: { titles },
+          })),
+        );
+      })
+      .catch((error) => {
+        if (active) console.error('Could not load calendar logs', error);
       });
-      const newEvents = Object.keys(obj).map((date) => {
-        return {
-          title: obj[date].length + '個の更新',
-          start: date,
-          allDay: true,
-          url: logsPath(iidxid, date),
-          description: obj[date].map((e) => e.title).join('<br>'),
-        };
-      });
-      setEvents(newEvents);
-    },
-    [events],
-  );
+    return () => {
+      active = false;
+    };
+  }, [client, iidxid, month]);
 
-  const handleClickPrevNext = useCallback(
-    (args: { view: View; el: HTMLElement }) => {
-      const dates = args.view.title
-        .replace(/年/g, ' ')
-        .replace('月', ' ')
-        .split(' ');
-      if (dates[0] === viewDate[0] && dates[1] === viewDate[1]) {
-        return;
-      }
-      viewDate = dates;
-      client
-        .getLogs(iidxid, parseInt(dates[0], 10), parseInt(dates[1], 10))
-        .then((res) => changeEvents(res.logs));
-    },
-    [],
-  );
+  const handleDatesSet = ({ view }: DatesSetInfo) => {
+    const date = view.currentStart;
+    setMonth(`${date.getFullYear()}-${date.getMonth() + 1}`);
+  };
 
-  const handleEventRender = useCallback(
-    (info: { event: EventApi; el: HTMLElement; view: View }) => {
-      // @ts-ignore
-      const tooltip = new Tooltip(info.el, {
-        title: info.event.extendedProps.description,
-        html: true,
-        placement: 'bottom',
-      });
-    },
-    [],
-  );
+  const showTooltip = ({ event, el }: MountInfo<EventDisplayInfo>) => {
+    const title = document.createElement('div');
+    for (const song of event.extendedProps.titles as string[]) {
+      const line = document.createElement('div');
+      line.textContent = song;
+      title.appendChild(line);
+    }
+    // @ts-ignore
+    tooltips.current.set(
+      el,
+      new Tooltip(el, { title, html: true, placement: 'bottom' }),
+    );
+  };
 
   return (
     <FullCalendar
-      locale="ja"
-      defaultView="dayGridMonth"
-      plugins={[dayGridPlugin]}
+      locale={jaLocale}
+      initialView="dayGridMonth"
+      plugins={[dayGridPlugin, classicThemePlugin]}
       events={events}
-      eventRender={handleEventRender}
-      datesRender={handleClickPrevNext}
+      eventDidMount={showTooltip}
+      eventWillUnmount={({ el }) => tooltips.current.get(el)?.dispose()}
+      datesSet={handleDatesSet}
     />
   );
 };
