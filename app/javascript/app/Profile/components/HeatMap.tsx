@@ -33,6 +33,9 @@ const tokyoDate = new Intl.DateTimeFormat('sv-SE', {
   day: '2-digit',
 });
 
+const cellDate = (timestamp: number) =>
+  new Date(timestamp).toISOString().slice(0, 10);
+
 const HeatMap: FC<{ user: User }> = ({ user }) => {
   const mobile = useSelector((state: RootState) =>
     state.$$meta.env.mobileView(),
@@ -55,14 +58,14 @@ const HeatMap: FC<{ user: User }> = ({ user }) => {
     });
 
     cal.on('click', (_event: MouseEvent, timestamp: number, count?: number) => {
-      setDate(tokyoDate.format(timestamp));
+      setDate(cellDate(timestamp));
       setItems(count ?? 0);
     });
     const painted = cal.paint(
       {
         itemSelector: '#cal-heatmap',
         range,
-        date: { start, timezone: tokyoTimeZone },
+        date: { start, timezone: 'UTC' },
         domain: { type: 'month', label: { text: 'YYYY-MM' } },
         subDomain: { type: 'day', width: 9, height: 9 },
         data: { x: 'timestamp', y: 'count' },
@@ -79,7 +82,7 @@ const HeatMap: FC<{ user: User }> = ({ user }) => {
           Tooltip,
           {
             text: (timestamp: number, count?: number) =>
-              `${tokyoDate.format(timestamp)} - ${count ?? 0}個の更新`,
+              `${cellDate(timestamp)} - ${count ?? 0}個の更新`,
           },
         ],
       ],
@@ -98,7 +101,7 @@ const HeatMap: FC<{ user: User }> = ({ user }) => {
         if (request.signal.aborted) return;
         await cal.fill(
           Object.entries(counts).map(([timestamp, count]) => ({
-            timestamp: Number(timestamp) * 1000,
+            timestamp: Date.parse(tokyoDate.format(Number(timestamp) * 1000)),
             count,
           })),
         );
