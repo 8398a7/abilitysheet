@@ -27,6 +27,7 @@ gem 'ransack', '~> 6.0'
 gem 'react-rails'
 gem 'redis', '~> 6.0'
 gem 'rolify'
+gem 'sassc-rails'
 gem 'sentry-rails', '~> 7.0'
 gem 'sentry-ruby', '~> 7.0'
 gem 'sentry-sidekiq', '~> 7.0'
@@ -40,7 +41,6 @@ gem 'turbolinks'
 # }}}
 # v,w,x,y,z {{{
 gem 'shakapacker', '10.3.2'
-gem 'sprockets-rails'
 # }}}
 
 group :development do
