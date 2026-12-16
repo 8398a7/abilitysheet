@@ -1834,13 +1834,6 @@
   dependencies:
     "@types/node" "*"
 
-"@types/cal-heatmap@^4.0.0":
-  version "4.0.0"
-  resolved "https://registry.yarnpkg.com/@types/cal-heatmap/-/cal-heatmap-4.0.0.tgz#2294517299be69a26efb694efaddaeadee9e3537"
-  integrity sha512-pp7HgHqfUy+poqDRxPiDGdWtNDd2TXNRDDCfzMB46VfGcqICpXPznRrG0UwXFche4wC/CrBmBdh1pnRhKZElYw==
-  dependencies:
-    cal-heatmap "*"
-
 "@types/connect-history-api-fallback@^1.5.4":
   version "1.5.4"
   resolved "https://registry.yarnpkg.com/@types/connect-history-api-fallback/-/connect-history-api-fallback-1.5.4.tgz#7de71645a103056b48ac3ce07b3520b819c1d5b3"
@@ -2600,7 +2593,7 @@ bytestreamjs@^2.0.1:
   resolved "https://registry.yarnpkg.com/bytestreamjs/-/bytestreamjs-2.0.1.tgz#a32947c7ce389a6fa11a09a9a563d0a45889535e"
   integrity sha512-U1Z/ob71V/bXfVABvNr/Kumf5VyeQRBEm6Txb0PQ6S7V5GpBM3w4Cbqz/xPDicR5tN0uvDifng8C+5qECeGwyQ==
 
-cal-heatmap@*, cal-heatmap@^4.0.0:
+cal-heatmap@^4.0.0:
   version "4.2.5"
   resolved "https://registry.yarnpkg.com/cal-heatmap/-/cal-heatmap-4.2.5.tgz#93087ead00ea6f5161bea37b362d641a59f6eeb4"
   integrity sha512-5q7+kFUU9ZO5B8siO7tZ6Mee/iiESSCuukb4ETn0tLcWpJiSQB6wSLtdUvCVgbUTmZVZ38ZRzgX1mYCB6hGdfw==
