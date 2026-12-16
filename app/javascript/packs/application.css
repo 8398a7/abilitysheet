@@ -5,8 +5,9 @@
 @import '../stylesheets/react';
 @import '../stylesheets/admin';
 
-@import '@fullcalendar/core/main';
-@import '@fullcalendar/daygrid/main';
+@import '@fullcalendar/react/skeleton.css';
+@import '@fullcalendar/react/themes/classic/theme.css';
+@import '@fullcalendar/react/themes/classic/palette.css';
 
 .loading-container {
   z-index: 10000;
