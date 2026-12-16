@@ -3,7 +3,7 @@
  *= require jquery-ui/themes/base/theme
  *= require jquery-ui/themes/base/datepicker
  *= require datatables-bulma/css/dataTables.bulma.min
- *= require bulma/css/bulma
+ *= require bulma/css/bulma.min
  *= require bulma-extensions/bulma-accordion/dist/css/bulma-accordion.min
  *= require bulma-extensions/bulma-checkradio/dist/css/bulma-checkradio.min
  *= require_self
