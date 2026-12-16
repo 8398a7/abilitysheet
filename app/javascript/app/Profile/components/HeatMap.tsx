@@ -1,4 +1,5 @@
 import CalHeatMap from 'cal-heatmap';
+import 'd3-transition';
 // @ts-ignore
 import Tooltip from 'cal-heatmap/plugins/Tooltip';
 import React, { FC, useEffect, useState } from 'react';
