@@ -9,7 +9,7 @@ services:
     volumes:
       - ./tmp/pgdata:/var/lib/postgresql/data
   cache:
-    image: redis:7.4.12
+    image: redis:8.12.1
     ports:
       - 16379:6379
     volumes:
