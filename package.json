@@ -24,7 +24,7 @@
     "@babel/preset-env": "^8.0.0",
     "@babel/preset-react": "^8.0.0",
     "@babel/preset-typescript": "^8.0.0",
-    "@fullcalendar/react": "7.1.5",
+    "@fullcalendar/react": "7.2.0",
     "@sentry/browser": "^11.0.0",
     "@types/jquery": "^4.0.0",
     "@types/node": "^26.0.0",

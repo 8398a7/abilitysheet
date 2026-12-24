@@ -1345,23 +1345,23 @@
   resolved "https://registry.yarnpkg.com/@discoveryjs/json-ext/-/json-ext-1.1.0.tgz#44b5ce3485e95235aca06e628eeaaa3c816bc4cc"
   integrity sha512-Xc3VhU02wqZ1HvHRJUwL09HkZSTvidqY5Ya0NXBSYOxAp+Ln9dcJr9fySI+CkONzP3PekQo9WdzCv0PGER/mOA==
 
-"@full-ui/headless-calendar@7.1.5":
-  version "7.1.5"
-  resolved "https://registry.yarnpkg.com/@full-ui/headless-calendar/-/headless-calendar-7.1.5.tgz#b9235bfef607c530c8597ad55758a45b8fbb5f84"
-  integrity sha512-kTSGhUM7NkdJFvv6Pu9WWQrLDUg9L/1l1DSOp/IoOEutH0n2AEu10wWXl37kgXHU1+3WpxDM7h+MXTaO++QH2A==
+"@full-ui/headless-calendar@7.2.0":
+  version "7.2.0"
+  resolved "https://registry.yarnpkg.com/@full-ui/headless-calendar/-/headless-calendar-7.2.0.tgz#2974f5c61b4049ae87c2f0cb93b66e353c8d5016"
+  integrity sha512-BL74QrAYpxuTceH2/EilmpPcLbdjsyQuDqE8ZgiZw3y8xd/odAfp6ElJn5PrRPX8/GjuekKyl1B62J5vDN9kEg==
 
-"@fullcalendar/core@7.1.5":
-  version "7.1.5"
-  resolved "https://registry.yarnpkg.com/@fullcalendar/core/-/core-7.1.5.tgz#bd99d3f7fa5da64ec44d3c662ad8da7b277bd7f4"
-  integrity sha512-adUp5YFeQmEJ5MAF0Qs3U0cNNvxQQ+dmAXiG5FFzrHULMkdB0ktnyTkcGcfM9ZlDlO4cxrRLXFiBwALJ13+Utg==
+"@fullcalendar/core@7.2.0":
+  version "7.2.0"
+  resolved "https://registry.yarnpkg.com/@fullcalendar/core/-/core-7.2.0.tgz#af3322e5bacd2b37ea2539ab8e6b021601686379"
+  integrity sha512-vJthiKOACvFEPNCGXt67wcsbp6IhXXJf6D2GshBLX5kkWN+fwrh+x6bbt6dvv8mlqE+fh7TfiGXZB2b7KTtFVw==
 
-"@fullcalendar/react@7.1.5":
-  version "7.1.5"
-  resolved "https://registry.yarnpkg.com/@fullcalendar/react/-/react-7.1.5.tgz#5bb72ccc326e4e6b121ea9636454955735fb4803"
-  integrity sha512-us8Hggc1g6vxK3jQvIAtJOcGltSh/Y7wiqB5hT3+S5XkELHS5vFMfecayxprlLcCtV/BzK+Ot2VgeFUmA62JXg==
+"@fullcalendar/react@7.2.0":
+  version "7.2.0"
+  resolved "https://registry.yarnpkg.com/@fullcalendar/react/-/react-7.2.0.tgz#b6903d474475fd18c67bb2f7956b1d09c1d4b12b"
+  integrity sha512-u8z6XV4ZP75AUgidU+O107iY/1pg/WrTTihxEA49Iby0fxfNeYQZAJae5fXlyUBt+VlH5afzbh97XrACs1bVtA==
   dependencies:
-    "@full-ui/headless-calendar" "7.1.5"
-    "@fullcalendar/core" "7.1.5"
+    "@full-ui/headless-calendar" "7.2.0"
+    "@fullcalendar/core" "7.2.0"
 
 "@jridgewell/gen-mapping@0.4.0-beta.0":
   version "0.4.0-beta.0"
