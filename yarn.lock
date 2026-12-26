@@ -5115,9 +5115,9 @@ tapable@^2.2.1, tapable@^2.3.3, tapable@^2.3.4:
   integrity sha512-PLvwBVHOkT+I3o03s88ZTNf9xid1+7kS5qGKxIXUsC8iEfpmvRYCzptLiajDcpbS8tVmMUlAFQk9NdgF1UUQWA==
 
 tar@^8.0.0:
-  version "8.1.7"
-  resolved "https://registry.yarnpkg.com/tar/-/tar-8.1.7.tgz#789859bb91ca240c6630f716afe5c1d145d63444"
-  integrity sha512-3UV/00hTZUoslA2syKZQlFlQwxNwy40Qcy3YCKBV3dOCkhbseSsF3GtTRXoFAoJXFtfm7QrBM0nkfj0CQED+AQ==
+  version "8.2.1"
+  resolved "https://registry.yarnpkg.com/tar/-/tar-8.2.1.tgz#ce93a733824de038c081b9d1d9fd432355abd2d9"
+  integrity sha512-UEFA/1FvBZJDftJjqng+aNGmjCOno9kKg2dpKeXDFwn08CwPCfkPOsVj1ChABiMDs/BMPvRMo11KAsKAxh+C5A==
 
 temporal-polyfill@^1.0.7:
   version "1.0.9"
